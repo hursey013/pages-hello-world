@@ -1,0 +1,19 @@
+{
+  "name": "pages-hello-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "pages": "npm run build",
+    "preview": "astro preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "tailwindcss": "4.3.5"
+  }
+}

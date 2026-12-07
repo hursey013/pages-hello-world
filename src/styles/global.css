@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/InterVariable-Italic.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Official Cloud.gov Pages theme colors, with darker accents for text contrast. */
+  --color-pages-ink: #1b1b1b;
+  --color-pages-text: #2e2e2e;
+  --color-pages-muted: #454545;
+  --color-pages-border: #e6e6e2;
+  --color-pages-surface: #f0f0ec;
+  --color-pages-cyan-pale: #e7f6f8;
+  --color-pages-cyan-border: #a8f2ff;
+  --color-pages-cyan-dark: #0e4f5c;
+}
+
+body {
+  background: radial-gradient(ellipse at max(1.25rem, calc(50% - 22rem)) 0%, #e5faff 0%, transparent 48%),
+    linear-gradient(160deg, #fff 0%, #f0f0ec 100%);
+}
+
+.metadata-panel {
+  border-top: 3px solid #009ec1;
+}
+
+a {
+  color: #0e4f5c;
+  text-decoration: underline;
+  text-decoration-color: #037d99;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: #1b1b1b;
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid #037d99;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: white;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

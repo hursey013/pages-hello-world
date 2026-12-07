@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { captureMetadata } from '../../scripts/metadata.mjs';
+
+const metadata = process.env.PAGES_DEMO_METADATA
+  ? JSON.parse(process.env.PAGES_DEMO_METADATA)
+  : captureMetadata();
+const asset = (name: string) => `${import.meta.env.BASE_URL}brand/${name}`;
+const rows = [
+  { label: 'Repository', value: metadata.repository, href: metadata.repositoryUrl },
+  { label: 'Branch', value: metadata.branch },
+  { label: 'Commit', value: metadata.commit, href: metadata.commitUrl },
+  { label: 'Node.js', value: metadata.node },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A minimal Astro build demo for Cloud.gov Pages. Inspect the build logs, then verify the generated site's metadata." />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>From commit to live site. | Cloud.gov Pages demo</title>
+  </head>
+  <body class="flex min-h-dvh flex-col justify-center py-6 text-pages-ink antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <main id="main" class="mx-auto flex w-full max-w-3xl flex-col items-center px-5 sm:px-8" tabindex="-1">
+      <header class="w-full text-center">
+        <h1>
+          <img src={asset('cloud-gov-pages.svg')} alt="Cloud.gov Pages" width="1100" height="850" class="mx-auto h-auto w-48 max-w-full sm:w-60" />
+        </h1>
+      </header>
+
+      <p class="mx-auto mt-4 text-center text-base italic leading-relaxed tracking-tight text-[#696969] sm:text-lg">
+        There’s no easier way to <span class="font-semibold text-pages-cyan-dark">build, launch and manage</span> government sites.
+      </p>
+
+      <section aria-labelledby="build-heading" class="metadata-panel mt-4 w-full overflow-hidden rounded border border-pages-border bg-white">
+        <div class="flex items-center justify-between gap-3 border-b border-pages-border px-5 py-4 sm:px-6">
+          <h2 id="build-heading" class="text-sm font-semibold">Build details</h2>
+          <span class="rounded border border-pages-cyan-border bg-pages-cyan-pale px-2.5 py-1 font-mono text-xs text-pages-cyan-dark">source &amp; runtime</span>
+        </div>
+        <dl class="px-5 py-2 sm:px-6">
+          {rows.map((row) => (
+            <div class="metadata-row grid gap-1 border-b border-pages-surface py-3 last:border-0 sm:grid-cols-[10rem_1fr] sm:gap-5">
+              <dt class="text-sm text-pages-muted">{row.label}</dt>
+              <dd class="min-w-0 break-words font-mono text-sm text-pages-text">
+                {row.href ? <a href={row.href}>{row.value}</a> : row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </main>
+    <footer class="mx-auto mt-6 max-w-3xl px-5 text-center text-sm text-pages-muted">
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+        {metadata.repositoryUrl ? <a href={metadata.repositoryUrl}>Source repository</a> : <span>Source repository <span class="text-xs">· Unavailable</span></span>}
+        <a href="https://docs.cloud.gov/pages/overview/">Pages docs</a>
+        <a href="https://cloud.gov/">Cloud.gov</a>
+      </nav>
+    </footer>
+  </body>
+</html>
