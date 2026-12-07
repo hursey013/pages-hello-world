@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { captureMetadata } from '../../scripts/metadata.mjs';
 
+// DEMO: change false to true, then commit to show the tiled Pages background.
+const showBackgroundPattern = false;
+
 const metadata = process.env.PAGES_DEMO_METADATA
   ? JSON.parse(process.env.PAGES_DEMO_METADATA)
   : captureMetadata();
@@ -21,18 +24,21 @@ const rows = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="A minimal Astro build demo for Cloud.gov Pages. Inspect the build logs, then verify the generated site's metadata." />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/x-icon" href={asset('favicon.ico')} />
     <title>From commit to live site. | Cloud.gov Pages demo</title>
   </head>
-  <body class="flex min-h-dvh flex-col justify-center py-6 text-pages-ink antialiased">
+  <body class:list={['flex min-h-dvh flex-col justify-center py-6 text-pages-ink antialiased', { 'pages-pattern': showBackgroundPattern }]}>
     <a href="#main" class="skip-link">Skip to content</a>
     <main id="main" class="mx-auto flex w-full max-w-3xl flex-col items-center px-5 sm:px-8" tabindex="-1">
       <header class="w-full text-center">
         <h1>
-          <img src={asset('cloud-gov-pages.svg')} alt="Cloud.gov Pages" width="1100" height="850" class="mx-auto h-auto w-48 max-w-full sm:w-60" />
+        <a href="https://pages.cloud.gov" class="mx-auto block w-48 max-w-full sm:w-60">
+          <img src={asset('cloud-gov-pages.svg')} alt="Cloud.gov Pages" width="1100" height="850" class="h-auto w-full" />
+        </a>
         </h1>
       </header>
 
-      <p class="mx-auto mt-4 text-center text-base italic leading-relaxed tracking-tight text-[#696969] sm:text-lg">
+      <p class="tagline mx-auto mt-4 text-center text-base italic leading-relaxed tracking-tight text-[#696969] sm:text-lg">
         There’s no easier way to <span class="font-semibold text-pages-cyan-dark">build, launch and manage</span> government sites.
       </p>
 
@@ -55,9 +61,10 @@ const rows = [
     </main>
     <footer class="mx-auto mt-6 max-w-3xl px-5 text-center text-sm text-pages-muted">
       <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-        {metadata.repositoryUrl ? <a href={metadata.repositoryUrl}>Source repository</a> : <span>Source repository <span class="text-xs">· Unavailable</span></span>}
-        <a href="https://docs.cloud.gov/pages/overview/">Pages docs</a>
+        <a href="https://pages.cloud.gov">Dashboard</a>
+        <a href="https://docs.cloud.gov/pages/overview/">Documentation</a>
         <a href="https://cloud.gov/">Cloud.gov</a>
+        <a href="https://cloud.gov/pages/contact/">Contact</a>
       </nav>
     </footer>
   </body>

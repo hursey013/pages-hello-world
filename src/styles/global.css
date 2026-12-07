@@ -31,12 +31,33 @@
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   background: radial-gradient(ellipse at max(1.25rem, calc(50% - 22rem)) 0%, #e5faff 0%, transparent 48%),
     linear-gradient(160deg, #fff 0%, #f0f0ec 100%);
 }
 
+/* Decorative, local-only pattern. The page's demo switch enables this layer. */
+body.pages-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('../assets/brand/bg-tiled-pages-spaced.png');
+  background-repeat: repeat;
+  /* Original art stays at 1/3 scale; transparent padding adds 48px tile gaps. */
+  background-size: 442px auto;
+  filter: grayscale(1);
+  opacity: 0.07;
+}
+
 .metadata-panel {
   border-top: 3px solid #009ec1;
+}
+
+.tagline {
+  text-shadow: 0 0 3px #fff, 0 0 8px #fff, 0 0 14px #fff;
 }
 
 a {

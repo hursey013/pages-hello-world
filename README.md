@@ -13,6 +13,16 @@ npm run dev
 
 Open the local URL printed in your terminal. Edit `src/pages/index.astro` to change the page or `src/styles/global.css` to change its styles.
 
+## Try a visible demo change
+
+Near the top of `src/pages/index.astro`, change:
+
+```js
+const showBackgroundPattern = false;
+```
+
+to `true`. This turns on a subtle, light-gray tiled Pages background. Commit the change to your demo branch, inspect the Pages build logs, and open its preview to compare with the original. Change it back to `false` to turn it off.
+
 ## Test and build
 
 ```sh
